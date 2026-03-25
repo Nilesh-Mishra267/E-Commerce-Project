@@ -6,7 +6,7 @@ import ThemeProvider from "./Store/ThemeProvider";
 import ProductCategory from "./Screens/ProductCategory";
 import Wishlist from "./Screens/Wishlist";
 import Cart from "./Screens/Cart";
-const wishlist React.lazy() => import ("./Screens/Wishlist")
+const wishlist = React.lazy(() => import ("./Screens/Wishlist"));
 
 const App = () => {
   return (
