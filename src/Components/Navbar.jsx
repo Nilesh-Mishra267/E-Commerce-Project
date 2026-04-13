@@ -3,9 +3,11 @@ import SearchBar from "./SearchBar";
 import { Link } from "react-router-dom";
 import { ThemeContext } from "../Store/ThemeProvider";
 import { useContext } from "react";
+import UseWishlistAndCartCount from "../Hooks/UseWishlistAndCartCount";
 
 const Navbar = ({ hideSearchBar = false }) => {
   const { theme, setTheme } = useContext(ThemeContext);
+  const { cartCount, wishlistCount } = UseWishlistAndCartCount();
 
   const light =
     "h-12 w-screen border-2 border-blue-300 bg-blue-300 flex items-center justify-around";
@@ -14,7 +16,7 @@ const Navbar = ({ hideSearchBar = false }) => {
   return (
     <div className={theme == "light" ? light : dark}>
       <Link to="/" className="text-2xl text-white font-extrabold">
-        Shopsy
+        ShopCart
       </Link>
 
       {!hideSearchBar && <SearchBar />}
@@ -31,11 +33,27 @@ const Navbar = ({ hideSearchBar = false }) => {
             className="toggle border-indigo-600 bg-indigo-500 checked:border-orange-500 checked:bg-orange-400 checked:text-orange-800"
           />
         </div>
-        <Link to={`/wishlist`} className="text-xl text-white ">
-          Wishlist
+        <Link
+          to={`/wishlist`}
+          className="h-full w-20 relative text-xl text-white "
+        >
+          Wishlist{" "}
+          {wishlistCount > 0 && (
+            <div className=" w-4 h-4 absolute bottom-4 right-0 bg-black text-white rounded-4xl text-xs flex justify-center items-center">
+              {wishlistCount}
+            </div>
+          )}
         </Link>
-         <Link to={`/cart`} className="text-xl text-white ">
-          Cart
+        <Link
+          to={`/cart`}
+          className=" h-full w-12 relative text-xl text-white "
+        >
+          Cart{" "}
+          {cartCount > 0 && (
+            <div className=" w-4 h-4 absolute bottom-4 right-0 bg-black text-white rounded-4xl text-xs flex justify-center items-center">
+              {cartCount}
+            </div>
+          )}
         </Link>
       </div>
     </div>
